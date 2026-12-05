@@ -49,7 +49,7 @@ https://www.lozano-hemmer.com/airborne_series.php
 | Webcam do computador | 1 | Capta o movimento e permite acompanhar o corpo | Input 
 | Computador | 1| Processa os dados e executa a aplicação visual | Processamento |
 | Projetor\Ecrâ | 1 | Apresenta a composição de partículas | Output |
-| Fios Jumper | 3  Ligações entre o Arduino e o sensor | — |
+| Fios Jumper | 3 | Ligações entre o Arduino e o sensor | — |
 | Cabo USB| 1 | Liga o Arduino ao computador | — |
 
 ### Ligação ao computador (se existir)

@@ -117,6 +117,7 @@ SE o utilizador permanece imóvel:
 [Valores lidos no Serial Monitor e limiares escolhidos.]
 
 | Situação | Distância de referência | Comportamento Visual |
+|-----------------|----------|----------------------------|
 | Utilizador muito próximo | Até 40 cm | Partículas mais centradas e luminosas |
 | Utilizador com distância intermédia | 100-150 cm | Intensidade e movimento moderados | 
 | Utilizador afastado | A partir de 250 cm | Partículas mais dispersas e suaves |
@@ -124,8 +125,9 @@ SE o utilizador permanece imóvel:
 > Nota: estes são intervalos definidos no código para controlar a experiência visual, não valores de calibração experimental já medidos.
 
 ### Código
+O código do Arduino encontra-se em src/main.cpp, no projeto PlatformIO.
 
-O código está em [`src/main.cpp`](src/main.cpp) (projeto PlatformIO) e está comentado.
+O código visual encontra-se em docs/sketch.js e a estrutura da página em docs/index.html.
 
 ## e) Referências técnicas
 

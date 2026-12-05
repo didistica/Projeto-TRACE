@@ -1,10 +1,10 @@
-# TRACE
+# TRACE - The Body as a Moving Trace
 
-> Um objeto que transforma a proximidade do utilizador em movimento de partículas digitais, quando este se aproxima ou afasta, para criar uma experiência visual interativa.
+> Uma instalação interativa que transforma o movimento e a presença do corpo humano num campo de partículas digitais, criando rastos visuais que respondem à proximidade e aos gestos de quem interage com ela.
 
-[Fotografia principal do protótipo]
+>Fotografia principal do protótipo
+![alt text](Media/Prototipo.png)
 
-![alt text](Protótipo.png)
 
 **Dupla:** Adriana Gomes · Matilde Ferreira\
 **Turma:** TM
@@ -14,14 +14,16 @@
 
 ## a) Conceito / Motivação
 
-O projeto TRACE pretende explorar a relação entre o corpo humano e o ambiente digital, transformando a proximidade física do utilizador numa experiência visual interativa.o objeto destina-se a qualquer pessoa que interaja com a instalação, convidando-a a experimentar como um gesto simples, como aproximar-se ou afastar-se de um sensor, pode transformar uma composição digital.
-A intenção é artística e expressiva: criar uma experiência imersiva em que a presença do corpo influencia diretamente o comportamento das partículas projetadas. Quanto mais perto o utilizador estiver, mais concentradas e agitadas se tornam as partículas; quanto mais longe estiver, mais dispersas e lentas ficam. Pretende-se despertar curiosidade e incentivar a exploração através do movimento, mostrando como a presença humana pode deixar uma marca visual, mesmo que temporária, no espaço digital.
+O TRACE — The Body as a Moving Trace, é uma instalação interativa que explora a relação entre o corpo humano, o movimento e o espaço digital. O projeto parte da ideia de que o corpo pode deixar uma marca visual no espaço, mesmo sem tocar fisicamente numa superfície. Através da interação entre uma pessoa e uma projeção, os movimentos são transformados num campo de partículas que se desloca, expande, concentra e deixa rastos luminosos.
+
+A intenção é criar uma experiência imersiva e expressiva, na qual o utilizador descobre como a sua presença e os seus gestos podem transformar uma composição digital. O projeto procura despertar curiosidade e consciência corporal, tornando o movimento numa forma de comunicação visual. A estética é minimalista, com fundo preto e partículas brancas, de forma a destacar a relação entre o corpo e o movimento.
+
 
 ## b) Referências
 **Referência 1:**
 - **Text Rain — Camille Utterback e Romy Achituv (1999)** 
 
-![alt text](REF01jpg.jpg)
+![alt text](Media/REF01jpg.jpg)
 
 https://camilleutterback.com/projects/text-rain/
 
@@ -30,7 +32,7 @@ https://camilleutterback.com/projects/text-rain/
 **Referência 2:**
 - **Airborne Series — Rafael Lozano-Hemmer (2015)**
 
-![alt text](REF02.jpg)
+![alt text](Media/REF02.jpg)
 
 https://www.lozano-hemmer.com/airborne_series.php
 
@@ -43,74 +45,83 @@ https://www.lozano-hemmer.com/airborne_series.php
 | Componente | Quantidade | Função no projeto | Input / Output |
 |------------|-----------:|-------------------|----------------|
 | Arduino UNO | 1 | Microcontrolador (MCU) | — |
-| Sensor Ultrassónico | 1| Mede a distância entre o utilizador e o sensor | Input |
-| Computador | 1| Recebe os dados do Arduino e executa a visualização interativa em p5.js | Output/Processamento |
-| Projetor\Ecrâ | 1 | Apresenta a animação de partículas gerada pelo computador | Output |
+| Sensor ultrassónico V2.0 (GND, VCC, NC, SIG) | 1| Mede a distância entre o utilizador e a instalação | Input |
+| Webcam do computador | 1 | Capta o movimento e permite acompanhar o corpo | Input 
+| Computador | 1| Processa os dados e executa a aplicação visual | Processamento |
+| Projetor\Ecrâ | 1 | Apresenta a composição de partículas | Output |
 | Fios Jumper | 4| Ligações entre o Arduino e o sensor | — |
 | Cabo USB| 1 | Liga o Arduino ao computador | — |
 
 ### Ligação ao computador (se existir)
 
-[Apagar esta secção se o projeto não usar o computador.]
+> A comunicação entre o Arduino e o computador é feita através de uma ligação USB e da porta série. O p5.js recebe os valores enviados pelo Arduino e utiliza-os para alterar o comportamento das partículas.
 
 | Sentido | O que circula pela porta série | Exemplo |
 |---------|--------------------------------|---------|
-| Computador → Arduino (input) | Não são enviados dados do computador para o Arduino durante a interação | - |
-| Arduino → Computador (output) | Valor da distância detetada pelo sensor, enviado através de Serial.println() | A proximidade do utilizador altera a concentração e a velocidade das partículas no ecrã/projetor.|
+| Computador → Arduino (input) | Não está prevista comunicação de dados nesta direção | - |
+| Arduino → Computador (output) | Valor da distância em centímetros, enviado através de Serial.println() | Controla a concentração, luminosidade e intensidade das partículas |
 
-> Nota: O Arduino envia valores numéricos de 0 a 100, correspondentes à intensidade calculada a partir da distância medida pelo sensor. O p5.js recebe esses valores e controla a animação.
+> A webcam é acedida diretamente pelo p5.js através do computador, não passando pelo Arduino.
 
-- **Sketch p5.js:** ](https://github.com/didistica/Projeto-Final---Computa-o-Fisica/tree/main/Visual)
-- **GitHub Pages:** [link para a página]
+- **GitHub Pages:** (https://didistica.github.io/Projeto-Final---Computa-o-Fisica/)
 
 ## Esquema do circuito
 
-![alt text](Circuito.png)
+![alt text](Media/Circuito.png)
 
 | Pino do Arduino | Ligado a |
 |-----------------|----------|
-| 10 | TRIG do sensor ultrassónico |
-| 9 | ECHO do sensor ultrassónico|
+| D10  | SIG do sensor ultrassónico |
 | 5V | VCC do sensor |
-| GND | GND do sensor|
+| GND  | GND do sensor |
+| - | NC sem ligação |
 
 > Esta tabela assume que utilizaram um sensor HC-SR04 de 4 pinos. Se for outro modelo, as ligações podem ser diferentes.
+
 ## d) MCU + Algoritmo
 
 ### Como funciona
+O Arduino UNO funciona como unidade de leitura do sensor ultrassónico. No setup(), inicia a comunicação série a 115200 baud. Em cada ciclo do loop(), envia um impulso pelo pino D10, muda o pino para modo de leitura e tenta medir a duração do sinal de retorno. A duração é convertida numa estimativa de distância em centímetros e enviada para o computador.
 
-O Arduino UNO é responsável por receber e processar os dados do sensor de distância. No setup(), inicia a comunicação série com o computador e configura os pinos do sensor. No loop(), envia um sinal ao sensor ultrassónico para medir a distância do utilizador, calcula um valor de intensidade entre 0 e 100 e envia esse valor para o computador através da porta série. O programa em p5.js utiliza esses valores para controlar o movimento das partículas.
+No computador, o p5.js recebe a distância através da porta série. Em simultâneo, a webcam capta o utilizador e o ml5.js / PoseNet identifica pontos corporais, como os ombros e os pulsos. Estes dados são utilizados para controlar a posição e o movimento do campo de partículas.
+
+![alt text](Media/Tracce.png)
 
 **Pseudocódigo:**
 
-INÍCIO
+LER distância através do sensor ultrassónico
 
-    Medir a distância do utilizador
+SE existe uma distância válida:
+    enviar distância ao computador
 
-    SE a distância for pequena
-        Aumentar a intensidade
-        Concentrar as partículas
-        Aumentar a velocidade
-    SENÃO
-        Diminuir a intensidade
-        Dispersar as partículas
-        Diminuir a velocidade
+    SE o utilizador está próximo:
+        aumentar a concentração e luminosidade das partículas
 
-    Enviar o valor de intensidade para o computador
+    SE o utilizador está afastado:
+        dispersar e abrandar as partículas
 
-FIM
+SENÃO:
+    reduzir a intensidade do campo de partículas
+
+LER movimento corporal através da webcam
+
+SE existe movimento:
+    deslocar e perturbar o campo de partículas
+    criar rastos visuais
+
+SE o utilizador permanece imóvel:
+    suavizar e estabilizar o movimento das partículas
 
 ### Calibração
 
 [Valores lidos no Serial Monitor e limiares escolhidos.]
 
-| Situação | Valor lido |
-|----------|-----------:|
-| Utilizador afastado (180 cm) | -|
-| Utilizador próximo (30 cm) | - |
-| **Intervalo de intensidade** | **0-100** |
+| Situação | Distância de referência | Comportamento Visual |
+| Utilizador muito próximo | Até 40 cm | Partículas mais centradas e luminosas |
+| Utilizador com distância intermédia | 100-150 cm | Intensidade e movimento moderados | 
+| Utilizador afastado | A partir de 250 cm | Partículas mais dispersas e suaves |
 
-> O sensor ultrassónico foi testado a diferentes distâncias para verificar a sua resposta à proximidade do utilizador. Os valores obtidos foram utilizados para definir uma escala de intensidade entre 0 e 100, em que valores mais elevados representam uma maior proximidade.
+> Nota: estes são intervalos definidos no código para controlar a experiência visual, não valores de calibração experimental já medidos.
 
 ### Código
 

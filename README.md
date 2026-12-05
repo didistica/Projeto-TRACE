@@ -48,7 +48,7 @@ https://www.lozano-hemmer.com/airborne_series.php
 | Sensor ultrassónico V2.0 (GND, VCC, NC, SIG) | 1| Mede a distância entre o utilizador e a instalação | Input |
 | Webcam do computador | 1 | Capta o movimento e permite acompanhar o corpo | Input 
 | Computador | 1| Processa os dados e executa a aplicação visual | Processamento |
-| Projetor\Ecrâ | 1 | Apresenta a composição de partículas | Output |
+| Projetor\Ecrã | 1 | Apresenta a composição de partículas | Output |
 | Fios Jumper | 3 | Ligações entre o Arduino e o sensor | — |
 | Cabo USB| 1 | Liga o Arduino ao computador | — |
 

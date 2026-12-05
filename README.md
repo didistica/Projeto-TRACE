@@ -114,8 +114,6 @@ SE o utilizador permanece imóvel:
 
 ### Calibração
 
-[Valores lidos no Serial Monitor e limiares escolhidos.]
-
 | Situação | Distância de referência | Comportamento Visual |
 |-----------------|----------|----------------------------|
 | Utilizador muito próximo | Até 40 cm | Partículas mais centradas e luminosas |
@@ -130,22 +128,27 @@ O código do Arduino encontra-se em src/main.cpp, no projeto PlatformIO.
 O código visual encontra-se em docs/sketch.js e a estrutura da página em docs/index.html.
 
 ## e) Referências técnicas
+![alt text](<Media/e)refrencias.png>)
+https://www.youtube.com/watch?v=QlpadcXok8U&t=7s
+- Tutorial utilizado como referência para compreender a criação, organização e animação de sistemas de partículas em p5.js.
 
-[Outros projetos e soluções semelhantes, tutoriais e documentação usados. Para cada um: link + o que foi aproveitado.]
 
-- **[Título do tutorial / projeto](https://link)** — [o que foi aproveitado: circuito, parte do código, biblioteca…]
-- **[Título do tutorial / projeto](https://link)** — [o que foi aproveitado]
+- Camille Utterback
+ **Untitled 5 (2004)** 
+ ![alt text](<Media/e) referencia 02.jpeg>)
+ https://camilleutterback.com/projects/untitled-5/
 
 ## Registo do protótipo
+Fotografias do protótipo e vídeo de demonstração 
 
-[Fotografias do protótipo e vídeo de demonstração (máx. 60 s).]
+Protótipo em uso
+![alt text](Media/proto.jpeg)
 
-![Protótipo em uso](media/prototipo-01.jpg)
-
-**Vídeo:** [link para YouTube / Vimeo, ou ficheiro em `media/`]
+**Vídeo:** 
+- link para YouTube 
+https://youtu.be/GCcpcP4yoMc
 
 ## Processo
-
 [Dificuldades, iterações e decisões: o que não funcionou à primeira, o que mudou e porquê. Possível articulação com o projeto (com)FORMA.]
 
 - **Iteração 1:** [ ]

@@ -49,7 +49,7 @@ https://www.lozano-hemmer.com/airborne_series.php
 | Webcam do computador | 1 | Capta o movimento e permite acompanhar o corpo | Input 
 | Computador | 1| Processa os dados e executa a aplicação visual | Processamento |
 | Projetor\Ecrâ | 1 | Apresenta a composição de partículas | Output |
-| Fios Jumper | 4| Ligações entre o Arduino e o sensor | — |
+| Fios Jumper | 3  Ligações entre o Arduino e o sensor | — |
 | Cabo USB| 1 | Liga o Arduino ao computador | — |
 
 ### Ligação ao computador (se existir)
@@ -149,14 +149,35 @@ Protótipo em uso
 https://youtu.be/GCcpcP4yoMc
 
 ## Processo
-[Dificuldades, iterações e decisões: o que não funcionou à primeira, o que mudou e porquê. Possível articulação com o projeto (com)FORMA.]
+O projeto começou por explorar a utilização de um sensor de distância ligado ao Arduino UNO para controlar um campo de partículas criado em p5.js. A ideia inicial consistia em alterar a velocidade e a concentração das partículas consoante a proximidade do utilizador.
 
-- **Iteração 1:** [ ]
-- **Iteração 2:** [ ]
+Posteriormente, o conceito evoluiu para incluir uma webcam e reconhecimento corporal através de p5.js e ml5.js. Esta alteração permitiu explorar uma interação mais expressiva, na qual os gestos e o movimento do corpo influenciam diretamente a composição visual.
+
+Durante o desenvolvimento surgiram algumas dificuldades técnicas, nomeadamente na identificação do sensor ultrassónico, na configuração da leitura do sinal e na comunicação entre o Arduino e o navegador.
+
+- **Iteração 1:** Desenvolvimento de um sistema de partículas controlado pela distância medida pelo sensor ultrassónico, utilizando Arduino UNO e p5.js. 
+
+- **Iteração 2:** Introdução da webcam e do reconhecimento corporal para acompanhar o movimento do utilizador e criar rastos visuais.
+
+- **Iteração 3:** Integração dos dois sistemas, procurando combinar a proximidade física com os gestos corporais. A comunicação série e a leitura do sensor encontram-se ainda em fase de validação.
 
 ## Uso de IA
 
-[Que ferramentas de IA foram usadas (ChatGPT, Claude, Copilot…) e para quê. Indicar que partes do código ou do texto foram geradas ou assistidas. Se não foi usada, escrever «Não foi usada IA».]
+Foi utilizada a ferramenta ChatGPT como apoio ao desenvolvimento do projeto, nomeadamente para:
+
+- Pesquisa e discussão de referências artísticas e conceptuais.
+
+- Apoio na programação do Arduino UNO e do p5.js.
+
+- Desenvolvimento e adaptação do código de leitura do sensor ultrassónico.
+
+- Implementação da comunicação série entre Arduino e computador.
+
+- Exploração do reconhecimento corporal através da webcam e ml5.js.
+
+- Identificação e resolução de erros técnicos durante o desenvolvimento.
+
+- Organização e redação da documentação do projeto.
 
 ---
 
